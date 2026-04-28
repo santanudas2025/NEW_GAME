@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Forest Tic-Tac-Toe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="starfield"></canvas>
+    
+    <audio id="forest-audio" loop>
+        <source src="rmultimediaeu-birds-near-waterfall-324855.mp3" type="audio/mpeg">
+    </audio>
+
+    <header>
+        <div class="info-cluster">
+            <div id="clock">00:00:00 AM</div>
+            <div class="calendar-trigger">
+                <div id="cal-display">
+                    <span id="cal-day">--</span>
+                    <span id="cal-month-year">--- ----</span>
+                </div>
+                <span id="calendar-icon">📅</span>
+                
+                <div id="calendar-modal" class="hidden">
+                    <div id="calendar-header"></div>
+                    <div id="calendar-grid"></div>
+                </div>
+            </div>
+        </div>
+        <button id="theme-toggle">Switch Theme</button>
+    </header>
+
+    <main>
+        <h1>Tic-Tac-Toe</h1>
+        
+        <div class="board" id="board">
+            <div class="cell" data-index="0"></div>
+            <div class="cell" data-index="1"></div>
+            <div class="cell" data-index="2"></div>
+            <div class="cell" data-index="3"></div>
+            <div class="cell" data-index="4"></div>
+            <div class="cell" data-index="5"></div>
+            <div class="cell" data-index="6"></div>
+            <div class="cell" data-index="7"></div>
+            <div class="cell" data-index="8"></div>
+        </div>
+
+        <div class="controls">
+            <h2 id="status">Player X's Turn</h2>
+            <button id="reset">Reset Game</button>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

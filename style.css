@@ -1,0 +1,140 @@
+:root {
+    --bg-color: #05050a;
+    --text-color: #ffffff;
+    --accent-color: #9b59b6;
+    --cell-bg: rgba(255, 255, 255, 0.05);
+    --modal-bg: rgba(20, 20, 30, 0.95);
+}
+
+[data-theme="light"] {
+    --bg-color: #1a2f15;
+    --text-color: #e8f5e9;
+    --accent-color: #1fac3d;
+    --cell-bg: rgba(0, 0, 0, 0.4);
+    --modal-bg: rgba(26, 47, 21, 0.95);
+    --bg-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1920&q=80');
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--bg-color);
+    background-image: var(--bg-image);
+    background-size: cover;
+    background-attachment: fixed;
+    color: var(--text-color);
+    transition: background 0.8s ease;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+#starfield {
+    position: fixed;
+    top: 0; left: 0;
+    z-index: -1;
+    transition: opacity 1s;
+}
+
+[data-theme="light"] #starfield { opacity: 0; }
+
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    background: rgba(0,0,0,0.2);
+    backdrop-filter: blur(10px);
+}
+
+.info-cluster { display: flex; align-items: center; gap: 20px; }
+
+#clock {
+    font-family: monospace;
+    font-size: 1.2rem;
+    background: rgba(0,0,0,0.3);
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.calendar-trigger {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    background: rgba(255,255,255,0.1);
+    padding: 5px 15px;
+    border-radius: 8px;
+}
+
+#calendar-modal {
+    position: absolute;
+    top: 60px; left: 0;
+    width: 250px;
+    background: var(--modal-bg);
+    border: 2px solid var(--accent-color);
+    padding: 15px;
+    border-radius: 12px;
+    z-index: 100;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.hidden { display: none; }
+
+#calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.cal-cell {
+    font-size: 0.8rem;
+    text-align: center;
+    padding: 5px;
+}
+
+.today {
+    background: var(--accent-color);
+    border-radius: 4px;
+    color: white;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.cell {
+    width: 100px; height: 100px;
+    background: var(--cell-bg);
+    border: 2px solid var(--accent-color);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5rem;
+    cursor: pointer;
+}
+
+button {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
